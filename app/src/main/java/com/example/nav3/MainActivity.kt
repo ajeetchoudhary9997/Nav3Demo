@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.example.nav3.navigations.MainNavigator
+import com.example.nav3.navigations.RootNavigator
 import com.example.nav3.ui.theme.Nav3Theme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             Nav3Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MainNavigator(Modifier.padding(innerPadding))
+                    RootNavigator(Modifier.padding(innerPadding))
                 }
             }
         }

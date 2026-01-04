@@ -6,21 +6,24 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed interface MyRoutes : NavKey {
     @Serializable
-    data object Auth : MyRoutes, NavKey {
+    data object Auth : MyRoutes {
         @Serializable
-        data object Login : MyRoutes, NavKey
+        data object Login : MyRoutes
 
         @Serializable
-        data object Register : MyRoutes, NavKey
+        data object Register : MyRoutes
     }
 
     @Serializable
-    data object Main : MyRoutes, NavKey {
+    data object Main : MyRoutes {
 
         @Serializable
-        data object Home : MyRoutes, NavKey
+        data object Home : MyRoutes
 
         @Serializable
-        data object Settings : MyRoutes, NavKey
+        data object Chat : MyRoutes
+
+        @Serializable
+        data object Settings : MyRoutes
     }
 }

@@ -1,4 +1,4 @@
-package com.example.nav3.screen2
+package com.example.nav3.screen3
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
