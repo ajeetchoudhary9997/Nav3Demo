@@ -1,4 +1,4 @@
-package com.example.nav3.screen2
+package com.example.nav3.auth_screens.register
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,14 +17,24 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.nav3.utils.shared.SharedViewModel
 
 @Composable
-fun Screen2(modifier: Modifier = Modifier) {
-    val viewModel = viewModel { Screen2ViewModel()}
+fun RegisterScreen(
+    shared: SharedViewModel,
+    viewModel:RegisterViewModel=viewModel { RegisterViewModel()}
+) {
     val counter by viewModel.counter.collectAsStateWithLifecycle()
+    val globalCounter by shared.counter.collectAsStateWithLifecycle()
 
-    Column(modifier = modifier.fillMaxSize().background(Color.LightGray), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Screen 2 Counter is $counter")
+    Column(modifier = Modifier.fillMaxSize().background(Color.Green), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text("Global Counter is $globalCounter")
+        Spacer(modifier = Modifier.height(15.dp))
+        Button(onClick = shared::increaseCounter) {
+            Text("Increase Global Counter ")
+        }
+
+        Text("Register Screen Counter is $counter")
         Spacer(modifier = Modifier.height(15.dp))
         Button(onClick = viewModel::increaseCounter) {
             Text("Increase Counter ")
@@ -34,6 +44,6 @@ fun Screen2(modifier: Modifier = Modifier) {
 
 @Preview
 @Composable
-private fun Screen1Preview() {
-    Screen2()
+private fun RegisterScreenPreview() {
+    RegisterScreen(shared = viewModel { SharedViewModel() })
 }
